@@ -186,3 +186,8 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 60p
 }
 @media(min-width:701px){.swipe-hint{display:none}}
 @media(max-width:700px){.sec{padding:64px 0}.gal{padding-top:56px}.today{padding-top:24px}.week{padding-top:28px}.full-h{padding-top:34px}}
+/* placeholder cards: logo only (the dish name is already shown below) */
+.mc .ph-none .pn{display:none}
+.mc .ph-none,.td-c .ph-none{padding-top:14px}
+.mc .ph-none .pl,.td-c .ph-none .pl{width:64px;height:64px}
+@media(max-width:560px){.mc .ph-none .pl,.td-c .ph-none .pl{width:56px;height:56px}}
