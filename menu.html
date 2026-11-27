@@ -63,6 +63,7 @@
     document.getElementById("tdDate").textContent=t.date;
     var g=document.getElementById("tdGrid");g.innerHTML="";g.appendChild(tpl.content.cloneNode(true));
     document.querySelectorAll(".day").forEach(function(c){c.classList.toggle("is-today",c.dataset.day===t.day)});
+    var tc=document.querySelector(".day.is-today"),wg=document.querySelector(".week-grid");if(tc&&wg&&wg.scrollWidth>wg.clientWidth)wg.scrollLeft=tc.offsetLeft-wg.offsetLeft-18;
   }
   render();setInterval(render,60000);
 })();

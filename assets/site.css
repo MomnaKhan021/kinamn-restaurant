@@ -172,3 +172,17 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 60p
 @media(min-width:1100px){.td-grid{grid-template-columns:repeat(6,1fr)}}
 @media(min-width:700px) and (max-width:1099px){.td-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.td-c .ph-none{padding-top:30px}.td-c .ph-none .pl{width:38px;height:38px}.td-c .ph-none .pn{font-size:16px}}
+/* ===== phones: card sections are sideways swipers (about 1.2 cards visible) ===== */
+@media(max-width:700px){
+  .gal-grid,.rev-grid,.td-grid,.week-grid,.mgrid{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scroll-padding-left:18px}
+  .gal-grid::-webkit-scrollbar,.rev-grid::-webkit-scrollbar,.td-grid::-webkit-scrollbar,.week-grid::-webkit-scrollbar,.mgrid::-webkit-scrollbar{display:none}
+  .gal-grid>*,.rev-grid>*,.td-grid>*,.week-grid>*,.mgrid>*{flex:0 0 80%;min-width:0;scroll-snap-align:start;grid-column:auto!important}
+  .gal-grid>[hidden],.mgrid>[hidden]{display:none}
+  .rev-grid{align-items:stretch}
+  .rv.rv-big:first-child blockquote{font-size:19px}
+  .mgrp{padding-top:26px}
+  .mg-h{margin-bottom:12px}
+  .swipe-hint{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;color:var(--muted);font-size:13px}
+}
+@media(min-width:701px){.swipe-hint{display:none}}
+@media(max-width:700px){.sec{padding:64px 0}.gal{padding-top:56px}.today{padding-top:24px}.week{padding-top:28px}.full-h{padding-top:34px}}

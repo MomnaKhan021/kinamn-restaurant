@@ -645,7 +645,7 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
 .cater-call p{margin:0;color:var(--muted)}
 .cater-call .btn{align-self:flex-start}
 @media(max-width:560px){
-  .gal-grid{grid-template-columns:1fr 1fr!important;gap:12px}
+  
   .gcard{border-radius:16px}
   .gcard .bd{padding:11px 11px 12px}
   .gcard h3{font-size:17px;line-height:1.15}
@@ -658,6 +658,20 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
   .chip{flex:none;padding:9px 16px;font-size:15px}
   .cater-call .btn{align-self:stretch}
 }
+/* ===== phones: card sections are sideways swipers (about 1.2 cards visible) ===== */
+@media(max-width:700px){
+  .gal-grid,.rev-grid,.td-grid,.week-grid,.mgrid{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scroll-padding-left:18px}
+  .gal-grid::-webkit-scrollbar,.rev-grid::-webkit-scrollbar,.td-grid::-webkit-scrollbar,.week-grid::-webkit-scrollbar,.mgrid::-webkit-scrollbar{display:none}
+  .gal-grid>*,.rev-grid>*,.td-grid>*,.week-grid>*,.mgrid>*{flex:0 0 80%;min-width:0;scroll-snap-align:start;grid-column:auto!important}
+  .gal-grid>[hidden],.mgrid>[hidden]{display:none}
+  .rev-grid{align-items:stretch}
+  .rv.rv-big:first-child blockquote{font-size:19px}
+  .mgrp{padding-top:26px}
+  .mg-h{margin-bottom:12px}
+  .swipe-hint{display:flex;align-items:center;gap:6px;margin:-4px 0 8px;color:var(--muted);font-size:13px}
+}
+@media(min-width:701px){.swipe-hint{display:none}}
+@media(max-width:700px){.sec{padding:64px 0}.gal{padding-top:56px}.today{padding-top:24px}.week{padding-top:28px}.full-h{padding-top:34px}}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Kinanm Restaurant & Bakery","servesCuisine":"Haitian","telephone":"+1-908-925-9626","address":{"@type":"PostalAddress","streetAddress":"1410 E St Georges Ave","addressLocality":"Linden","addressRegion":"NJ","postalCode":"07036","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"21:00"}]}</script>
