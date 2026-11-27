@@ -672,6 +672,13 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
 }
 @media(min-width:701px){.swipe-hint{display:none}}
 @media(max-width:700px){.sec{padding:64px 0}.gal{padding-top:56px}.today{padding-top:24px}.week{padding-top:28px}.full-h{padding-top:34px}}
+
+/* drawer rows: name left, price right, on every screen */
+.dm-g li{flex-wrap:nowrap!important;align-items:center;gap:12px}
+.dm-g li .n{flex:1 1 auto;min-width:0}
+.dm-g li .pr{order:0!important;flex:none!important;padding-left:0!important;margin-left:auto;text-align:right;line-height:1.1}
+.dm-g li .pr.ask{font-size:14px;white-space:nowrap}
+@media(max-width:560px){.dm-g li .dots{display:none}.dm-g li .pr{font-size:19px}.dm-g li .pr small{margin:0 2px 0 6px}.dm-g li.has-th .pr{padding-left:0!important}}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Kinanm Restaurant & Bakery","servesCuisine":"Haitian","telephone":"+1-908-925-9626","address":{"@type":"PostalAddress","streetAddress":"1410 E St Georges Ave","addressLocality":"Linden","addressRegion":"NJ","postalCode":"07036","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"21:00"}]}</script>
@@ -861,7 +868,7 @@ const CONFIG = {
       <div class="switch" id="tabs" role="group" aria-label="Menu categories"></div>
       <button class="dm-x" id="doorX" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><p class="dm-usd"><b>All prices in US dollars (USD).</b> M = medium, L = large. Call (908) 925-9626 to order. <a href="/menu">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
+    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><p class="dm-usd"><a href="/menu">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
     <div class="dm-foot"><div class="wrap">
       <div class="dm-info">
         <a id="dmDir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><u class="addr"></u></a>
@@ -1000,7 +1007,7 @@ const GROUPS={Food:[["Main",""],["Served with choice of",""],["Seafood Special",
 let side="Food",term="";
 const SW_ICON={Food:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10M18 21V3c-2.5 1.6-4 4.6-4 8h4"/></svg>`,Drinks:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.4 17a1 1 0 01-1 .9H8.4a1 1 0 01-1-.9L6 3z"/><path d="M6.4 9h11.2M14 3l1.6-2"/></svg>`};
 $("#tabs").innerHTML=["Food","Drinks"].map(s=>`<button class="sw" data-side="${s}" aria-pressed="${s===side}">${SW_ICON[s]}${s}</button>`).join("");
-const rowHTML=(p,k)=>{const pr=p.m?`<span class="pr"><small>M</small>${money(p.m)}<small>L</small>${money(p.l)}</span>`:p.price?`<span class="pr">${money(p.price)}</span>`:(p.ask?`<span class="pr ask">${p.ask}</span>`:"");const th=p.photo?`<span class="th"><img src="/images/thumbs/${p.photo}.webp" alt="" width="58" height="58" loading="lazy"></span>`:"";const wa=`<a class="wa-i" href="tel:+19089259626" aria-label="Call to order ${esc(p.name)}">${PHONE_ICON}</a>`;return `<li class="${p.photo?"has-th":""}" style="--k:${Math.min(k,24)}">${th}<span class="n">${p.name}${p.desc?`<small>${p.desc}</small>`:""}</span><i class="dots"></i>${pr}${wa}</li>`};
+const rowHTML=(p,k)=>{const pr=p.m?`<span class="pr"><small>M</small>${money(p.m)}<small>L</small>${money(p.l)}</span>`:p.price?`<span class="pr">${money(p.price)}</span>`:`<span class="pr ask">${p.ask||"Ask for price"}</span>`;const th=p.photo?`<span class="th"><img src="/images/thumbs/${p.photo}.webp" alt="" width="58" height="58" loading="lazy"></span>`:"";const wa=`<a class="wa-i" href="tel:+19089259626" aria-label="Call to order ${esc(p.name)}">${PHONE_ICON}</a>`;return `<li class="${p.photo?"has-th":""}" style="--k:${Math.min(k,24)}">${th}<span class="n">${p.name}${p.desc?`<small>${p.desc}</small>`:""}</span><i class="dots"></i>${pr}</li>`};
 function renderGrid(){
   let k=0;
   const html=GROUPS[side].map(([g,note])=>({g,note,items:P.filter(p=>p.side===side&&p.grp===g)})).filter(x=>x.items.length).map(x=>`<div class="dm-g"><h3>${x.g}</h3>${x.note?`<p class="gn">${x.note}</p>`:""}<ul>${x.items.map(p=>rowHTML(p,k++)).join("")}</ul></div>`).join("");
