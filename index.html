@@ -679,6 +679,15 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
 .dm-g li .pr{order:0!important;flex:none!important;padding-left:0!important;margin-left:auto;text-align:right;line-height:1.1}
 .dm-g li .pr.ask{font-size:14px;white-space:nowrap}
 @media(max-width:560px){.dm-g li .dots{display:none}.dm-g li .pr{font-size:19px}.dm-g li .pr small{margin:0 2px 0 6px}.dm-g li.has-th .pr{padding-left:0!important}}
+
+.tsp{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#22A23A,#16812B);border:2px solid var(--yellow);box-shadow:0 12px 30px rgba(34,162,58,.3);transition:transform .2s}
+.tsp:hover{transform:translateY(-2px)}
+.tsp-ic{width:44px;height:44px;border-radius:50%;background:var(--yellow);color:#16812B;display:grid;place-items:center;flex:none}
+.tsp-ic svg{width:24px;height:24px}
+.tsp-tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.tsp-tx small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+.tsp-tx b{font-family:var(--wordmark);font-weight:400;font-size:24px;line-height:1.15}
+.tsp-go{font-size:26px;font-weight:700}
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Kinanm Restaurant & Bakery","servesCuisine":"Haitian","telephone":"+1-908-925-9626","address":{"@type":"PostalAddress","streetAddress":"1410 E St Georges Ave","addressLocality":"Linden","addressRegion":"NJ","postalCode":"07036","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"21:00"}]}</script>
@@ -868,7 +877,7 @@ const CONFIG = {
       <div class="switch" id="tabs" role="group" aria-label="Menu categories"></div>
       <button class="dm-x" id="doorX" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><p class="dm-usd"><a href="/menu">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
+    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><a class="tsp" href="/menu#today"><span class="tsp-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><span class="tsp-tx"><small>Today&rsquo;s special</small><b id="tspDay">See today&rsquo;s dishes</b></span><span class="tsp-go" aria-hidden="true">&rarr;</span></a><p class="dm-usd"><a href="/menu#full-menu">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
     <div class="dm-foot"><div class="wrap">
       <div class="dm-info">
         <a id="dmDir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><u class="addr"></u></a>
@@ -1266,6 +1275,11 @@ $("#cform")&&$("#cform").addEventListener("submit",e=>{
     document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!e.target.closest("header")){nav.classList.remove("open");sync()}});
   }
 })();
+</script>
+<script>
+(function(){var el=document.getElementById("tspDay");if(!el)return;
+function set(){var d;try{d=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long"}).format(new Date())}catch(e){d=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]}
+el.textContent=d+"\u2019s menu"}set();setInterval(set,60000)})();
 </script>
 </body>
 </html>
