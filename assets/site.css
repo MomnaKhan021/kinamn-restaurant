@@ -191,3 +191,16 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 60p
 .mc .ph-none,.td-c .ph-none{padding-top:14px}
 .mc .ph-none .pl,.td-c .ph-none .pl{width:64px;height:64px}
 @media(max-width:560px){.mc .ph-none .pl,.td-c .ph-none .pl{width:56px;height:56px}}
+/* "See full menu" button */
+.fm-open-w{padding-top:26px;padding-bottom:6px}
+.fm-open-w[hidden]{display:none}
+.fm-open{width:100%;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;border:2px solid var(--ember);background:linear-gradient(120deg,#FF6B1A,#E5560A);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 34px rgba(255,107,26,.3);transition:transform .2s}
+.fm-open:hover{transform:translateY(-2px)}
+.fm-ic{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ember);display:grid;place-items:center;flex:none}
+.fm-ic svg{width:24px;height:24px}
+.fm-tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.fm-tx small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#FFF1C4}
+.fm-tx b{font-family:var(--wordmark);font-weight:400;font-size:26px;line-height:1.15}
+.fm-go{font-size:28px;font-weight:700}
+@media(min-width:900px){.fm-open{max-width:520px}}
+#fullMenu[hidden]{display:none}
