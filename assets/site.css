@@ -204,3 +204,4 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 60p
 .fm-go{font-size:28px;font-weight:700}
 @media(min-width:900px){.fm-open{max-width:520px}}
 #fullMenu[hidden]{display:none}
+.fm-open{text-decoration:none}
