@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kinanm Restaurant &amp; Bakery | Haitian food in Linden, NJ</title>
-<meta name="description" content="Haitian kitchen and bakery in Linden, New Jersey. Stewed chicken, okra, spinach, fried red snapper, breakfast and fresh juices. Order on WhatsApp or call (908) 925-9626.">
+<meta name="description" content="Haitian kitchen and bakery in Linden, New Jersey. Stewed chicken, okra, spinach, fried red snapper, breakfast and fresh juices. Call (908) 925-9626 to order.">
 <meta name="theme-color" content="#1E9A35">
 <link rel="preload" as="image" href="images/storefront.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,6 +609,23 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
 .ft-legal small{color:var(--muted);opacity:.8;font-size:13px}
 @media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ft-grid{grid-template-columns:1fr}footer.ft{padding-top:48px}}
+/* ===== phones & tablets: text and buttons first, then the 3D ring in its own space ===== */
+@media(max-width:900px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-bottom:18px}
+  .hero-in{order:1;padding-top:30px;padding-bottom:6px}
+  #stage{position:relative;order:2;inset:auto;width:100%;height:clamp(250px,70vw,400px);margin-top:0}
+  #stage .dish{position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:min(84vw,400px);transform:translate(-50%,-50%)}
+  .r3-c{--w:clamp(98px,27vw,132px)}
+  .r3-logo{width:clamp(70px,19vw,96px);margin:calc(clamp(70px,19vw,96px)/-2) 0 0 calc(clamp(70px,19vw,96px)/-2)}
+  .shade{background:linear-gradient(180deg,rgba(5,24,12,.86) 0%,rgba(5,24,12,.66) 42%,rgba(5,24,12,.42) 72%,var(--ink) 100%)}
+  .hero .hero-copy{max-width:640px}
+  .hero p.lead{font-size:17px;margin-bottom:22px}
+  .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cta-row .btn{width:100%;min-height:52px;padding:0 12px;font-size:16px}
+  .cta-row .btn-wa{grid-column:1/-1}
+}
+@media(max-width:380px){.cta-row .btn{font-size:15px;padding:0 8px}.hero .hero-copy h1{font-size:36px}}
+@media(min-width:600px) and (max-width:900px){.cta-row{grid-template-columns:repeat(3,auto);justify-content:start}.cta-row .btn-wa{grid-column:auto}.cta-row .btn{padding:0 22px}}
 /* mobile nav drawer with a close button */
 @media(max-width:860px){
   nav.main.open{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 74px - env(safe-area-inset-top,0px));height:calc(100dvh - 74px - env(safe-area-inset-top,0px));overflow:auto;background:#147A2B;padding:8px 22px 40px;gap:0;border-bottom:3px solid var(--red);box-shadow:0 30px 60px rgba(0,0,0,.5)}
@@ -617,6 +634,29 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 130
   nav.main.open .nav-cta a{border-bottom:0;padding:0 16px;font-size:17px;flex:1;min-height:54px}
   nav.main.open .nav-cta .btn-wa{background:#fff;color:#128C3E}
   body.nav-lock{overflow:hidden}
+}
+
+/* ===== calls only (no WhatsApp) ===== */
+.dm-g li .wa-i{background:var(--ember);color:#fff}
+.dm-g li .wa-i:hover{background:#FF8233}
+.dm-g li .wa-i svg{width:18px;height:18px}
+.cater-call{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;gap:18px;align-self:start}
+.cater-call h3{font-size:30px}
+.cater-call p{margin:0;color:var(--muted)}
+.cater-call .btn{align-self:flex-start}
+@media(max-width:560px){
+  .gal-grid{grid-template-columns:1fr 1fr!important;gap:12px}
+  .gcard{border-radius:16px}
+  .gcard .bd{padding:11px 11px 12px}
+  .gcard h3{font-size:17px;line-height:1.15}
+  .gcard p{font-size:13px;line-height:1.4}
+  .gcard .row{flex-direction:column;align-items:stretch;gap:8px;margin-top:8px}
+  .gcard .row .btn{width:100%;padding:0 8px;font-size:14px;min-height:40px}
+  .gcard .pr{font-size:17px}.gcard .pr.ask{font-size:13px}
+  .gal-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+  .gal-chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:9px 16px;font-size:15px}
+  .cater-call .btn{align-self:stretch}
 }
 </style>
 
@@ -644,10 +684,10 @@ const CONFIG = {
       <span class="flagw"><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Haitian flag"><rect width="30" height="10" fill="#00209F"/><rect y="10" width="30" height="10" fill="#D21034"/><rect x="10" y="5.5" width="10" height="9" rx="1" fill="#fff"/><path d="M15 7l3 5h-6z" fill="#1E7A3C"/><path d="M15 6.2v1.3" stroke="#1E7A3C" stroke-width="1"/></svg></span>
     </a>
     <nav class="main" id="nav" aria-label="Main">
-      <a href="#dishes">Dishes</a><a href="menu.html">Full Menu</a><a href="#reviews">Reviews</a><a href="#catering">Catering</a><a href="#visit">Visit</a><span class="nav-cta"><a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><a class="btn btn-ember" data-call href="#visit">Call</a></span>
+      <a href="#dishes">Dishes</a><a href="menu.html">Full Menu</a><a href="#reviews">Reviews</a><a href="#catering">Catering</a><a href="#visit">Visit</a><span class="nav-cta"><a class="btn btn-ember" data-call href="#visit">Call</a></span>
     </nav>
     <div style="display:flex;gap:10px;align-items:center">
-      <a class="btn btn-wa" data-wa="" href="#visit" style="min-height:46px;padding:0 20px"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><a class="btn btn-ember" data-call href="#visit" style="min-height:46px;padding:0 20px">Call</a>
+      <a class="btn btn-ember" data-call href="#visit" style="min-height:46px;padding:0 20px">Call</a>
       <button class="menu-btn" id="burger" aria-label="Open or close navigation" aria-expanded="false">
         <svg class="ic-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -663,9 +703,9 @@ const CONFIG = {
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1><span class="hk">Kinanm</span> Haitian Kitchen <em>&amp; Bakery</em></h1>
-      <p class="lead">Stewed oxtail, goat, chicken, fresh seafood and breakfast, served hot. Order on WhatsApp or call us.</p>
+      <p class="lead">Stewed oxtail, goat, chicken, fresh seafood and breakfast, served hot. Call us to order.</p>
       <div class="cta-row">
-        <a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Order on WhatsApp</a>
+        
         <button class="btn btn-ember" type="button" data-open-menu>See the menu</button>
         <a class="btn btn-ghost" data-call href="#visit" style="color:#fff;border-color:rgba(255,255,255,.7)">Call to order</a>
       </div>
@@ -684,7 +724,7 @@ const CONFIG = {
   <div class="wrap trust-row">
     <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span><b>Linden, New Jersey, USA</b><small><a href="https://www.google.com/maps/dir/?api=1&amp;destination=1410%20E%20St%20Georges%20Ave%2C%20Linden%2C%20NJ%2007036" target="_blank" rel="noopener">1410 E St Georges Ave</a></small></span></div>
     <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Open 7 days</b><small>7 AM &ndash; 9 PM</small></span></div>
-    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z"/></svg><span><b>Call or WhatsApp</b><small><a data-call href="#visit">(908) 925-9626</a></small></span></div>
+    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z"/></svg><span><b>Call to order</b><small><a data-call href="#visit">(908) 925-9626</a></small></span></div>
     <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.1a1 1 0 01-1 .9H7.2a1 1 0 01-1-.9L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span><b>Take-out &amp; catering</b><small>Large orders in advance</small></span></div>
   </div>
 </section>
@@ -700,7 +740,7 @@ const CONFIG = {
 
 <section class="sec gal" id="dishes">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Our dishes</span><h2 style="margin-top:12px">Fresh from the kitchen.</h2><p>Tap the green button on any dish to order it on WhatsApp. For dishes that say "Ask for price", just message us.</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Our dishes</span><h2 style="margin-top:12px">Fresh from the kitchen.</h2><p>Tap "Call to order" on any dish, or call (908) 925-9626. For dishes that say "Ask for price", just ask when you call.</p></div></div>
     <div class="gal-chips" id="chips" role="group" aria-label="Filter dishes"></div>
     <div class="gal-grid" id="galGrid"></div>
     <p class="gal-note">Prices in US dollars. Menu items and prices can change, so please confirm when you order. <a href="menu.html">See the full menu page &rarr;</a></p>
@@ -726,8 +766,8 @@ const CONFIG = {
 
 <section class="sec" id="menu" style="padding:30px 0 90px">
   <div class="wrap"><div class="order">
-    <div><span class="eyebrow">Order</span><h2 style="margin-top:10px">Hungry? Order on WhatsApp.</h2><p>Message us what you would like and when you will pick it up, or give us a call. We will have it hot when you arrive.</p></div>
-    <div class="order-act"><a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Order on WhatsApp</a><a class="btn btn-aqua" data-call href="#visit">Call to order</a><button class="btn btn-ember" type="button" data-open-menu>See the menu</button></div>
+    <div><span class="eyebrow">Order</span><h2 style="margin-top:10px">Hungry? Call to order.</h2><p>Call us with what you would like and when you will pick it up. We will have it hot when you arrive.</p></div>
+    <div class="order-act"><a class="btn btn-aqua" data-call href="#visit">Call to order</a><button class="btn btn-ember" type="button" data-open-menu>See the menu</button></div>
   </div></div>
 </section>
 
@@ -738,15 +778,9 @@ const CONFIG = {
         <span class="eyebrow">Catering &amp; party trays</span>
         <h2 style="margin:12px 0 16px">Feeding a crowd? Order ahead.</h2>
         <p>Large orders should be placed in advance. Tell us the date and headcount and we will get back to you with a quote.</p>
-        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-wa" data-wa="Hi Kinanm! I would like a catering quote." href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp us</a><a class="btn btn-ghost" data-call href="#visit">Call us</a></p>
+        
       </div>
-      <form class="f" id="cform" novalidate>
-        <div class="two"><div><label for="cn">Name</label><input id="cn" required autocomplete="name"></div><div><label for="cp">Phone or email</label><input id="cp" required autocomplete="tel"></div></div>
-        <div class="two"><div><label for="cd2">Event date</label><input id="cd2" type="date"></div><div><label for="cg">Guests</label><input id="cg" type="number" min="5" placeholder="e.g. 30"></div></div>
-        <div><label for="cm">What do you need?</label><textarea id="cm" rows="3" placeholder="Trays, drinks, breakfast..."></textarea></div>
-        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Send on WhatsApp</button>
-        <div class="ok" id="cok" hidden></div>
-      </form>
+      <div class="cater-call"><h3>Call for a quote</h3><p>Tell us the date, the number of guests and what you would like. We will give you a price over the phone.</p><a class="btn btn-ember" href="tel:+19089259626" data-call><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z"/></svg>Call (908) 925-9626</a></div>
     </div>
   </div>
 </section>
@@ -774,9 +808,9 @@ const CONFIG = {
       <h2 style="margin-top:12px">Come hungry.</h2>
       <dt>Address</dt><dd id="vAddr"></dd>
       <dt>Phone</dt><dd id="vPhone"></dd>
-      <dt>WhatsApp</dt><dd id="vWa"></dd>
+      
       <dt>Hours</dt><dd id="vHours"></dd>
-      <div class="cta-row" style="margin-top:28px"><a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Order on WhatsApp</a><a class="btn btn-aqua" id="dir" target="_blank" rel="noopener" href="#">Get directions</a><a class="btn btn-ghost" data-call href="#visit">Call to order</a></div>
+      <div class="cta-row" style="margin-top:28px"><a class="btn btn-aqua" id="dir" target="_blank" rel="noopener" href="#">Get directions</a><a class="btn btn-ghost" data-call href="#visit">Call to order</a></div>
     </dl>
     <div class="map" id="mapBox"><iframe hidden title="Map showing Kinanm Restaurant &amp; Bakery, 1410 E St Georges Ave, Linden, NJ" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="map-fb" id="mapLink" target="_blank" rel="noopener" href="#" aria-label="Open map">
       <svg class="m" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="400" fill="#0A2614"/><g stroke="#1F6B30" stroke-width="16" fill="none"><path d="M-10 280H610"/><path d="M180 -10V410"/><path d="M420 -10L360 410"/></g><g stroke="#0F3A1C" stroke-width="7" fill="none"><path d="M-10 120H610"/><path d="M60 -10V410M540 -10V410"/></g><g fill="#0D311A"><rect x="200" y="140" width="90" height="70"/><rect x="440" y="150" width="70" height="90"/><rect x="70" y="150" width="90" height="80"/></g><g stroke="#FFD84A" stroke-opacity=".25" stroke-width="1"><circle cx="300" cy="200" r="80" fill="none"/><circle cx="300" cy="200" r="150" fill="none"/></g></svg>
@@ -792,7 +826,7 @@ const CONFIG = {
     <div>
       <a class="brand" href="#top" aria-label="Kinanm home"><span class="logo"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinanm logo: sun and two palm trees"><defs><linearGradient id="lgSunF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8CF4B"/><stop offset=".45" stop-color="#F59A3C"/><stop offset="1" stop-color="#E4503A"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#lgSunF)"/><g fill="none" stroke="#14532D" stroke-linecap="round"><path d="M31 88C30 74 30 60 33 46" stroke-width="2.6"/><path d="M37 89C46 74 56 58 67 38" stroke-width="2.8"/><path d="M33 46C26 42 20 43 15 47M33 46C30 38 24 34 19 33M33 46C38 38 44 36 50 38M33 46C40 46 45 50 47 56M33 46C28 50 25 56 25 62" stroke-width="3.4"/><path d="M67 38C58 32 50 31 43 34M67 38C66 28 62 20 57 16M67 38C72 29 79 25 87 26M67 38C75 40 81 46 83 54M67 38C62 44 60 50 60 57" stroke-width="3.8"/></g><g stroke="#8E1F2A" stroke-width="1.5" stroke-linecap="round" fill="none"><path d="M16 70H78"/><path d="M30 77C48 75 62 77 80 79"/></g></svg></span><span><b>Kinanm</b><small>Restaurant &amp; Bakery</small></span></a>
       <p>Haitian home cooking and bakery in Linden, New Jersey, USA. Breakfast, lunch and dinner, seven days a week.</p>
-      <div class="ft-cta"><a class="btn btn-wa btn-sm" href="https://wa.me/19089259626?text=Hi%20Kinanm%21%20I%20would%20like%20to%20place%20an%20order." data-wa="" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><a class="btn btn-ghost btn-sm" href="tel:+19089259626" data-call>Call (908) 925-9626</a></div>
+      <div class="ft-cta"><a class="btn btn-ghost btn-sm" href="tel:+19089259626" data-call>Call (908) 925-9626</a></div>
     </div>
     <div><h4>Visit us</h4><div class="ft-c"><span id="fAddr">1410 E St Georges Ave, Apt 1, Linden, NJ 07036</span><br>Open daily 7 AM &ndash; 9 PM<br><a href="tel:+19089259626" data-call>(908) 925-9626</a></div></div>
     <div><h4>Explore</h4><nav aria-label="Footer"><a href="menu.html">Full menu</a><a href="#dishes">Our dishes</a><a href="#catering">Catering</a><a href="#visit">Find us</a><a href="#" id="ig" hidden>Instagram</a></nav></div>
@@ -804,8 +838,8 @@ const CONFIG = {
   </div>
 </footer>
 
-<div class="mbar"><a class="btn btn-ghost" data-call href="#visit">Call</a><a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a><button class="btn btn-ember" type="button" data-open-menu>Menu</button></div>
-<a class="fab" data-wa="" href="#visit" aria-label="Order on WhatsApp" title="Order on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<div class="mbar"><a class="btn btn-ghost" data-call href="#visit">Call</a><button class="btn btn-ember" type="button" data-open-menu>Menu</button></div>
+
 <div class="door" id="door" hidden role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="door-menu">
     <div class="dm-head">
@@ -813,13 +847,13 @@ const CONFIG = {
       <div class="switch" id="tabs" role="group" aria-label="Menu categories"></div>
       <button class="dm-x" id="doorX" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     </div>
-    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><p class="dm-usd"><b>All prices in US dollars (USD).</b> M = medium, L = large. Tap the green button on any dish to order it on WhatsApp. <a href="menu.html">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
+    <div class="dm-scroll" id="dmScroll"><div class="dm-in"><p class="dm-usd"><b>All prices in US dollars (USD).</b> M = medium, L = large. Call (908) 925-9626 to order. <a href="menu.html">Open the full menu page &rarr;</a></p><div id="menuBody"></div></div></div>
     <div class="dm-foot"><div class="wrap">
       <div class="dm-info">
         <a id="dmDir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><u class="addr"></u></a>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b class="openline"></b></span>
       </div>
-      <div class="dm-act"><a class="btn btn-wa" data-wa="" href="#visit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="lg">Order on&nbsp;</span>WhatsApp</a><a class="btn btn-ghost" data-call href="#visit">Call<span class="lg">&nbsp;to order</span></a></div>
+      <div class="dm-act"><a class="btn btn-ghost" data-call href="#visit">Call<span class="lg">&nbsp;to order</span></a></div>
     </div></div>
   </div>
   <div class="leaf l" aria-hidden="true"></div><div class="leaf r" aria-hidden="true"></div>
@@ -937,6 +971,7 @@ const priceHTML=p=>p.m?`<div class="sizes"><span><small>M</small>${money(p.m)}</
 const priceText=p=>p.m?`M ${money(p.m)} · L ${money(p.l)}`:p.price?money(p.price):"";
 
 /* ---------- WhatsApp ---------- */
+const PHONE_ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.8 2z"/></svg>`;
 const WA_ICON=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`;
 let WA_NUM=String(CONFIG.whatsapp||CONFIG.phone).replace(/\D/g,"");if(WA_NUM.length===10)WA_NUM="1"+WA_NUM;
 const waLink=t=>"https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(t);
@@ -947,11 +982,11 @@ const WA_HELLO="Hi Kinanm! I would like to place an order.";
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover=matchMedia("(hover: hover)").matches;
 
-const GROUPS={Food:[["Main",""],["Served with choice of",""],["Seafood Special",""],["Chicken Special",""],["Breakfast",""],["Sandwich",""],["Sides",""]],Drinks:[["Fresh Juices","Pressed fresh. Message us for sizes and prices."]]};
+const GROUPS={Food:[["Main",""],["Served with choice of",""],["Seafood Special",""],["Chicken Special",""],["Breakfast",""],["Sandwich",""],["Sides",""]],Drinks:[["Fresh Juices","Pressed fresh. Call us for sizes and prices."]]};
 let side="Food",term="";
 const SW_ICON={Food:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 005 0V3M7 11v10M18 21V3c-2.5 1.6-4 4.6-4 8h4"/></svg>`,Drinks:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.4 17a1 1 0 01-1 .9H8.4a1 1 0 01-1-.9L6 3z"/><path d="M6.4 9h11.2M14 3l1.6-2"/></svg>`};
 $("#tabs").innerHTML=["Food","Drinks"].map(s=>`<button class="sw" data-side="${s}" aria-pressed="${s===side}">${SW_ICON[s]}${s}</button>`).join("");
-const rowHTML=(p,k)=>{const pr=p.m?`<span class="pr"><small>M</small>${money(p.m)}<small>L</small>${money(p.l)}</span>`:p.price?`<span class="pr">${money(p.price)}</span>`:(p.ask?`<span class="pr ask">${p.ask}</span>`:"");const th=p.photo?`<span class="th"><img src="images/thumbs/${p.photo}.webp" alt="" width="58" height="58" loading="lazy"></span>`:"";const wa=`<a class="wa-i" href="${waLink("Hi Kinanm! I would like to order: "+p.name)}" target="_blank" rel="noopener" aria-label="Order ${esc(p.name)} on WhatsApp">${WA_ICON}</a>`;return `<li class="${p.photo?"has-th":""}" style="--k:${Math.min(k,24)}">${th}<span class="n">${p.name}${p.desc?`<small>${p.desc}</small>`:""}</span><i class="dots"></i>${pr}${wa}</li>`};
+const rowHTML=(p,k)=>{const pr=p.m?`<span class="pr"><small>M</small>${money(p.m)}<small>L</small>${money(p.l)}</span>`:p.price?`<span class="pr">${money(p.price)}</span>`:(p.ask?`<span class="pr ask">${p.ask}</span>`:"");const th=p.photo?`<span class="th"><img src="images/thumbs/${p.photo}.webp" alt="" width="58" height="58" loading="lazy"></span>`:"";const wa=`<a class="wa-i" href="tel:+19089259626" aria-label="Call to order ${esc(p.name)}">${PHONE_ICON}</a>`;return `<li class="${p.photo?"has-th":""}" style="--k:${Math.min(k,24)}">${th}<span class="n">${p.name}${p.desc?`<small>${p.desc}</small>`:""}</span><i class="dots"></i>${pr}${wa}</li>`};
 function renderGrid(){
   let k=0;
   const html=GROUPS[side].map(([g,note])=>({g,note,items:P.filter(p=>p.side===side&&p.grp===g)})).filter(x=>x.items.length).map(x=>`<div class="dm-g"><h3>${x.g}</h3>${x.note?`<p class="gn">${x.note}</p>`:""}<ul>${x.items.map(p=>rowHTML(p,k++)).join("")}</ul></div>`).join("");
@@ -1020,7 +1055,7 @@ const PH=[
  {f:"juice-world-champion",t:"The World Champion",c:"Drinks",d:"Fresh-pressed juice.",item:"The World Champion"}
 ];
 const CATS=["All","Lunch & Dinner","Sides","Breakfast","Drinks"];let cat="All";
-$("#galGrid").innerHTML=PH.map(x=>{const it=x.item&&P.find(p=>p.name===x.item);const pt=it&&priceText(it);return `<article class="gcard" data-c="${esc(x.c)}"><div class="ph"><picture><source type="image/webp" srcset="images/${x.f}-600.webp 600w, images/${x.f}-1100.webp 1100w" sizes="(max-width:560px) 92vw, (max-width:1000px) 46vw, 380px"><img src="images/${x.f}.jpg" alt="${esc(x.t)}" width="800" height="600" loading="lazy" decoding="async"></picture></div><div class="bd"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row">${pt?`<span class="pr">${pt}</span>`:`<span class="pr ask">Ask for price</span>`}<a class="btn btn-wa btn-sm" href="${waLink("Hi Kinanm! I would like to order: "+x.t)}" target="_blank" rel="noopener" aria-label="Order ${esc(x.t)} on WhatsApp">${WA_ICON}Order</a></div></div></article>`}).join("");
+$("#galGrid").innerHTML=PH.map(x=>{const it=x.item&&P.find(p=>p.name===x.item);const pt=it&&priceText(it);return `<article class="gcard" data-c="${esc(x.c)}"><div class="ph"><picture><source type="image/webp" srcset="images/${x.f}-600.webp 600w, images/${x.f}-1100.webp 1100w" sizes="(max-width:560px) 92vw, (max-width:1000px) 46vw, 380px"><img src="images/${x.f}.jpg" alt="${esc(x.t)}" width="800" height="600" loading="lazy" decoding="async"></picture></div><div class="bd"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row">${pt?`<span class="pr">${pt}</span>`:`<span class="pr ask">Ask for price</span>`}<a class="btn btn-ember btn-sm" href="tel:+19089259626" aria-label="Call to order ${esc(x.t)}">${PHONE_ICON}Call to order</a></div></div></article>`}).join("");
 $("#chips").innerHTML=CATS.map(c=>`<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.cat;$$(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.cat===cat));$$(".gcard").forEach(g=>{g.hidden=!(cat==="All"||g.dataset.c===cat)})});
 
@@ -1039,7 +1074,7 @@ function closeMenu(){
   door.classList.remove("open");
   doorT=setTimeout(()=>{door.hidden=true;door.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})},reduce?30:1250);
 }
-addEventListener("scroll",()=>{const h=document.querySelector(".hero");$(".mbar").classList.toggle("on",scrollY>h.offsetHeight-300);$(".fab").classList.toggle("on",scrollY>h.offsetHeight-120)},{passive:true});
+addEventListener("scroll",()=>{const h=document.querySelector(".hero");$(".mbar").classList.toggle("on",scrollY>h.offsetHeight-300);void 0},{passive:true});
 $$("[data-open-menu]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openMenu()}));
 $$('a[href="#menu"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();$("#nav").classList.remove("open");openMenu()}));
 $("#doorX").addEventListener("click",closeMenu);
@@ -1053,7 +1088,6 @@ const hrs=Array.isArray(CONFIG.hours)?CONFIG.hours:[];const same=hrs.length&&hrs
 const openLine=same?`Open daily ${hrs[0][1]}`:"Open daily, see hours below";
 $$(".openline").forEach(e=>e.textContent=openLine);$$(".addr").forEach(e=>e.textContent=CONFIG.address);$$(".phoneTx").forEach(e=>e.textContent="Call "+CONFIG.phone);
 $("#dmDir").href=$("#dirHero").href;
-$("#vWa").innerHTML=`<a href="${waLink(WA_HELLO)}" target="_blank" rel="noopener">${CONFIG.phone}</a>`;
 if(CONFIG.instagram){$("#ig").href=CONFIG.instagram;$("#ig").target="_blank";$("#ig").rel="noopener"}else{$("#ig").remove()}
 
 
@@ -1061,7 +1095,7 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on
 $("#burger").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
 $$("#nav a").forEach(a=>a.onclick=()=>{$("#nav").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")});
 
-$("#cform").addEventListener("submit",e=>{
+$("#cform")&&$("#cform").addEventListener("submit",e=>{
   e.preventDefault();const n=$("#cn").value.trim(),p=$("#cp").value.trim(),ok=$("#cok");
   ok.hidden=false;ok.removeAttribute("style");
   if(!n||!p){ok.style.background="rgba(255,90,46,.14)";ok.style.borderColor="var(--ember)";ok.style.color="var(--ember)";ok.textContent="Please add your name and a phone number or email.";return}
