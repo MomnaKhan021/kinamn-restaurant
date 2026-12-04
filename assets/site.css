@@ -205,3 +205,6 @@ footer.ft{background:#031008;border-top:4px solid var(--sign);padding:64px 0 60p
 @media(min-width:900px){.fm-open{max-width:520px}}
 #fullMenu[hidden]{display:none}
 .fm-open{text-decoration:none}
+
+/* Holy: policy hero */
+.phero{background:linear-gradient(180deg,rgba(5,24,12,.82),rgba(5,24,12,.95)),url('/images/storefront.webp') center 40%/cover}

@@ -1,6 +1,6 @@
-# Kinanm Restaurant & Bakery
+# Holy Restaurant
 
-Website for Kinanm Restaurant & Bakery, a Haitian restaurant and bakery at 1410 E St Georges Ave, Linden, NJ 07036, USA. Call or WhatsApp (908) 925-9626.
+Website for Holy Restaurant, a family-run Haitian restaurant at 400 Rahway Ave, Elizabeth, NJ 07202, USA. Call or WhatsApp (908) 536-4912.
 
 Static site, no build step:
 
